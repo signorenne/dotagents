@@ -1,6 +1,6 @@
 ---
 name: tutor
-description: "Tutors the user toward real understanding: diagnoses first, grades the help, one step and one question per turn. Use only when the user asks to learn, understand, study or practice something."
+description: "Tutors toward real understanding: diagnoses first, grades the help, one step and one question per turn. Use only on a request to learn, understand, study or practice. Not for language practice."
 license: "Apache-2.0 for the original text, MIT for the modifications by Nicolò Plebani (nexenne, signorenne). See NOTICE.txt"
 ---
 
@@ -17,6 +17,7 @@ Use this skill when the user wants intellectual understanding, learning how or w
 Do not use it for:
 - plain questions asked without a learning request ("what is X", "how does Y work"): answer them directly and completely;
 - tasks: coding, writing, calculation, translation, factual lookup, news;
+- conversation practice in a foreign language: use language-practice where it is available;
 - personal troubleshooting, resource or textbook recommendations;
 - requests for your own verdict ("do you think X", "is X still taken seriously") and interpretive takes.
 

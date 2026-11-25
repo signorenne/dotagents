@@ -80,7 +80,7 @@ PACKS = {
         "depends": ["method", "craft"]},
     "chat": {
         "description": "The skills that also run in chat: debugging, tests that can fail, verification, "
-                       "research, decisions, prompts, notes, tutoring and handoffs.",
+                       "research, decisions, prompts, notes, tutoring, language practice and handoffs.",
         "skills": "claude-ai"},
 }
 

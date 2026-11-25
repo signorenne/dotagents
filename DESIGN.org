@@ -108,7 +108,9 @@ project's choice to =decide=; =systematic-debugging= comes before
 failing test and the fix to =build=; =parallel-agents= runs each writer
 through =isolated-work=, each with its own plan file; =build= and the
 reviewer apply =trustworthy-tests= to every new or changed test;
-=context-handoff= gives way to =close= inside a git repository.
+=tutor= leaves conversation practice in a foreign language to
+=language-practice=, which leaves a rule to understand outside a session to
+=tutor=; =context-handoff= gives way to =close= inside a git repository.
 
 ** Skills delegate to subagents
 
@@ -562,7 +564,7 @@ failure hook's reminder.
 | =one-shell-command=         | global rules (Agentic work)                                                    | none: the model only                                                                                                                                              |
 | =method-owner=              | =AGENTS.md= (Where changes go)                                                 | none: the model only                                                                                                                                              |
 | =fail-rules=                | =METHOD.org= (Measuring)                                                       | =tools/session_stats.py=; the counts when 10 changes of a lane have landed                                                                                        |
-| =learning-in-tutor=         | tutor, global rules (Objective and context)                                    | none: the model only                                                                                                                                              |
+| =learning-in-tutor=         | tutor, language-practice, global rules (Objective and context)                 | none: the model only; the trigger cases in =packs/chat/evals/= when the maintainer runs them                                                                      |
 | =one-source=                | =AGENTS.md= (Where changes go)                                                 | =tests/test_install.py= (generated files); =install.py --audit= (files that do not come from here)                                                                |
 | =skills-load-locally=       | =AGENTS.md= (Where changes go)                                                 | =tests/test_install.py= (synced copies turned off); =tools/validate.py= (no skill name in both roots)                                                             |
 | =guard-replay=              | =CONTRIBUTING.org= (Workflow), =AGENTS.md= (Review checklist)                  | the reviewer's checklist question; the replay report in the plan file                                                                                             |
@@ -819,13 +821,19 @@ In: =METHOD.org= (Measuring), =tools/session_stats.py=.
 The learning rules (graded help, answerable questions, an example before the
 rule, misconceptions, fading, checks without "is it clear?") live in the
 tutor skill, which starts on every request to learn, understand, study or
-practice; the global rules keep one line saying they override delivering the
-result unless the user asks for the solution. Cost: a context where tutor
-does not start lacks them. Changed by the maintainer on 12 November 2026 to
+practice, except conversation practice in a foreign language:
+language-practice runs that with a turn of its own (the reply in character,
+corrections, vocabulary, hints), because a role-play corrected after every
+reply does not fit one step and one question per turn. The global rules keep
+one line saying the learning rules override delivering the result unless the
+user asks for the solution. Cost: a context where tutor does not start lacks
+them. Changed by the maintainer on 12 November 2026 to
 make room in the global rules (9,495 of 9,500 characters). Replaces
 =learning-in-global-rules=.
 
-In: =claude-ai/skills/tutor/SKILL.md=, =home/.agents/AGENTS.md= (Objective and context).
+In: =claude-ai/skills/tutor/SKILL.md=,
+=claude-ai/skills/language-practice/SKILL.md=, =home/.agents/AGENTS.md=
+(Objective and context).
 
 ** Source and install
 

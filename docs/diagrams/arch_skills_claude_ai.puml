@@ -14,6 +14,7 @@ package "claude.ai set" {
   component "verifying-before-claiming-done" as verify
   component "context-handoff" as handoff
   component "tutor" as tutor
+  component "language-practice" as practice
   component "atomic-notes" as notes
 }
 
@@ -21,6 +22,7 @@ notes --> research
 notes --> editing
 notes --> tutor
 notes --> verify
+practice -- tutor
 
 scoping --> decide
 decide -- analysis

@@ -39,7 +39,7 @@ each edge carries:
   19 local skills (=skills/=), the three subagents in Claude Code format
   (=agents/=), the seven hook scripts (=hooks/=) and the path rules
   (=path-rules.json=, each skill with the file globs that call for it).
-- =claude-ai/= holds the claude.ai set (=skills/=, eleven skills), the overrides
+- =claude-ai/= holds the claude.ai set (=skills/=, twelve skills), the overrides
   that upload local skills too (=overrides.json=, today only decide) and the
   upload guide (=README.md=).
 - =adapters/claude/settings.json= is the adapter for Claude Code: no
@@ -446,6 +446,7 @@ which the diagram leaves out so that no line crosses the whole map:
 | atomic-notes            | minimal-editing                | a small fix to an existing text                                                                                                      |
 | atomic-notes            | tutor                          | a request to learn, understand, study or practice                                                                                    |
 | atomic-notes            | verifying-before-claiming-done | the notes, checked before calling them correct                                                                                       |
+| tutor                   | language-practice              | conversation practice in a foreign language (to language-practice); a rule to understand outside a session (to tutor) (plain line)   |
 | scoping-before-building | Local skills                   | open work in a repository, to design; a new system, to architecture-doc                                                              |
 | decide                  | Local skills                   | a decision too large, to design                                                                                                      |
 | prompt-optimizer        | Local skills                   | a repository's =AGENTS.md=, to project-setup                                                                                         |
@@ -453,7 +454,7 @@ which the diagram leaves out so that no line crosses the whole map:
 | systematic-debugging    | Local skills                   | a fix of more than one sentence, to build; work that blocks a UI thread, to event-driven-ui                                          |
 | minimal-editing         | Local skills                   | a change of more than one sentence in a repository, to build                                                                         |
 
-The set is the eleven skills of =claude-ai/skills/= plus decide, uploaded through
+The set is the twelve skills of =claude-ai/skills/= plus decide, uploaded through
 its override. The installer puts all of them in every local agent too, so the
 same hand-offs work in chat and in a repository; a hand-off to a local skill
 applies where that skill is installed (the texts say "where available").
@@ -481,7 +482,9 @@ applies where that skill is installed (the texts say "where available").
   minimal-editing and a request to learn to tutor.
 - Closing: efficient-research, systematic-debugging, trustworthy-tests and
   atomic-notes all end with verifying-before-claiming-done.
-- tutor hands nothing on: it holds the learning rules itself.
+- Learning: tutor holds the learning rules itself and hands on only
+  conversation practice in a foreign language, to language-practice, which
+  sends a rule to understand outside a session back to tutor.
 
 * The hooks
 

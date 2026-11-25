@@ -66,9 +66,14 @@ which rewrites the committed =.claude-plugin/marketplace.json= and the links in
 
 The method pack's trigger cases (=packs/method/evals/=) check that build,
 design, close and decide fire on their requests and stay quiet on others,
-with free graders only. =tools/validate.py= checks their structure without a
-model; running them is a real session per case and run, so it waits for the
-maintainer's go: =claude plugin eval packs/method --runs 1=.
+with free graders only; the chat pack's (=packs/chat/evals/=) check that a
+request to practise a language loads language-practice and a request to
+understand a rule loads tutor. =tools/validate.py= checks their structure
+without a model; running them is a real session per case and run, so it
+waits for the maintainer's go:
+=claude plugin eval packs/method --runs 1 --ablation none=, or =packs/chat=
+for the chat pack's (the flag skips the arm without the pack, which has none
+of these skills).
 
 When a gate fails because the change is wrong, fix the change: no skipped,
 deleted or loosened tests and no hook bypass without the maintainer's

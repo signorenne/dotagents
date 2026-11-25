@@ -45,9 +45,9 @@ What it gives every session, in chat or in a repository:
   agent to change approach when a shell command fails the same way three
   times, and send it back once if its final message says the tests pass
   with no passing run after its last edit.
-- A claude.ai skill set (decide, tutor, debugging, verification, tests,
-  scoping, editing, research, decisions, handoffs, prompts), installed locally
-  from this repository for every agent too.
+- A claude.ai skill set (decide, tutor, language practice, debugging,
+  verification, tests, scoping, editing, research, decisions, handoffs,
+  prompts), installed locally from this repository for every agent too.
 
 * Documentation
 
@@ -260,6 +260,8 @@ the set through [[file:claude-ai/overrides.json][claude-ai/overrides.json]], wit
 
 - [[file:claude-ai/skills/tutor/SKILL.md][tutor]] : tutors toward real understanding: diagnosis first, graded help,
   one step per turn.
+- [[file:claude-ai/skills/language-practice/SKILL.md][language-practice]] : runs conversation practice in a foreign language as
+  a role-play, with corrections, vocabulary, pronunciation and hints each turn.
 - [[file:claude-ai/skills/scoping-before-building/SKILL.md][scoping-before-building]] : asks only the question that changes the
   result before building.
 - [[file:claude-ai/skills/systematic-debugging/SKILL.md][systematic-debugging]] : diagnoses a failure from evidence before any fix.
