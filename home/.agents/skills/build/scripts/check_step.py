@@ -97,6 +97,22 @@ def test_count(output: str) -> str:
     return found[-1] if found else "-"
 
 
+def save_run(folder: Path, prefix: str, suffix: str, text: str) -> Path:
+    """Write text to a new file prefix<n>suffix in folder, n the first number from 1 whose
+    file does not exist yet; created exclusively, so a run of the same step begun in the
+    same second, even at once, never overwrites another's output."""
+    folder.mkdir(parents=True, exist_ok=True)
+    number = 1
+    while True:
+        path = folder / f"{prefix}{number}{suffix}"
+        try:
+            with path.open("x", encoding="utf-8") as file:
+                file.write(text)
+            return path
+        except FileExistsError:
+            number += 1
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--step", required=True, help="the plan's step number, or base or final")
@@ -135,9 +151,8 @@ def main(argv=None) -> int:
         return 2
     saved = None
     if folder is not None:
-        folder.mkdir(parents=True, exist_ok=True)
-        saved = folder / f"{started}-{args.step}.txt"
-        saved.write_text(f"$ {shown}\n{output}\nexit {result.returncode}\n", encoding="utf-8")
+        saved = save_run(folder, f"{started}-", f"-{args.step}.txt",
+                         f"$ {shown}\n{output}\nexit {result.returncode}\n")
     lines = output.splitlines()
     print("\n".join(lines[-args.tail:] if args.tail > 0 else lines))
     passed = result.returncode == 0

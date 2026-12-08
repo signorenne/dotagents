@@ -422,6 +422,22 @@ class PlanScripts(unittest.TestCase):
         self.assertEqual(len(saved), 1)
         self.assertIn("Ran 3 tests", saved[0].read_text())
 
+    def run_check_step(self, *args) -> int:
+        """check_step's main in this process on the repository, its output swallowed."""
+        module = sys.modules.get("check_step") or load("check_step", BUILD / "check_step.py")
+        with mock.patch.dict(os.environ, GIT_ENV), contextlib.redirect_stdout(io.StringIO()):
+            return module.main(["--cwd", str(self.repo), *args])
+
+    def test_two_check_step_runs_of_a_step_in_one_second_keep_two_files(self):
+        # A run file named by the second alone is overwritten by a second run of the step
+        # begun in that second, and the first run's output is lost.
+        with mock.patch.object(time, "strftime", return_value="20261208-120000"):
+            for code in (3, 4):
+                self.run_check_step("--step", "S2", "--", sys.executable, "-c", f"raise SystemExit({code})")
+        saved = sorted(self.plan.with_suffix(".runs").iterdir())
+        self.assertEqual(len(saved), 2, saved)
+        self.assertEqual(sorted(path.read_text().splitlines()[-1] for path in saved), ["exit 3", "exit 4"])
+
     def test_check_step_counts_the_tests_of_each_runner(self):
         # A count that drops when a test fails, or reads only the last of several summaries,
         # hides a lost test when the gates are compared with the baseline.
