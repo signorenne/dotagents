@@ -6,6 +6,7 @@ result to the plan's log, so no model turn is spent writing it.
 
   python3 check_step.py --step S3 -- python3 -m unittest tests.test_x
   python3 check_step.py --step S3 --expect-fail -- python3 -m unittest tests.test_x.T.test_new
+  python3 check_step.py --step S3 --expect-fail --fresh build/bin/x_tests src/x.cpp -- build/bin/x_tests
   python3 check_step.py --step base --baseline -- <the narrow check>
   python3 check_step.py --step final --gate -- <a documented gate>
 
@@ -13,9 +14,12 @@ A single command argument that holds spaces runs through the shell. The command 
 first to the guard hook beside the skills (../../hooks/guard_bash.py), and one it would
 block is not run. --expect-fail records a failing-first run: the call succeeds when the
 command fails and fails when it passes, because a pass does not show that the test can
-fail. A run with modified or untracked files is logged as "uncommitted(<n>)", never as
-the commit's, and as "uncommitted(?)" when git status failed. --tail 0 prints the whole
-output (for gate-runner, which searches it).
+fail. --fresh BINARY SOURCE... does not run the command when the binary is older than
+the newest of the sources or one of them is missing, so a test binary not rebuilt after
+an edit is not taken for the edited code; relative paths are read from --cwd, as the
+command's are. A run with modified or untracked files is logged as "uncommitted(<n>)",
+never as the commit's, and as "uncommitted(?)" when git status failed. --tail 0 prints
+the whole output (for gate-runner, which searches it).
 The logged test count counts failed tests too: unittest's "Ran N tests" summed over runs,
 else the last jest "Tests: ... N total" or ctest "failed out of N", else JUnit's "Tests
 run: N" after each Maven "Results:" header summed (the last "Tests run: N" without one),
@@ -23,8 +27,8 @@ else cargo's passed and failed summed over its "test result:" lines, else pytest
 summary line (passed, failed and errors), else the last "N passed"; "-" when none.
 Without a plan file for the branch the check still runs and the result is not logged.
 Exit: the command's code; with --expect-fail 0 when it failed and 1 when it passed; 2
-when the command could not start (also exit 126 or 127 from the shell) or the guard
-blocked it, and then nothing is logged.
+when the command could not start (also exit 126 or 127 from the shell), the guard
+blocked it or --fresh refused it, and then nothing is logged.
 """
 
 from __future__ import annotations
@@ -97,6 +101,29 @@ def test_count(output: str) -> str:
     return found[-1] if found else "-"
 
 
+def staleness(cwd: Path, binary: str, sources: list[str]) -> str | None:
+    """Why binary cannot stand for its sources: missing, or older than the newest of them;
+    None when it is not older than any. Relative paths are read from cwd."""
+    def mtime(path: str) -> int | None:
+        try:
+            return (cwd / path).stat().st_mtime_ns
+        except OSError:
+            return None
+    built = mtime(binary)
+    if built is None:
+        return f"the binary {binary} does not exist"
+    newest, newest_time = None, None
+    for source in sources:
+        when = mtime(source)
+        if when is None:
+            return f"the source {source} does not exist"
+        if newest_time is None or when > newest_time:
+            newest, newest_time = source, when
+    if built < newest_time:
+        return f"the binary {binary} is older than the newest source {newest}: build it again"
+    return None
+
+
 def save_run(folder: Path, prefix: str, suffix: str, text: str) -> Path:
     """Write text to a new file prefix<n>suffix in folder, n the first number from 1 whose
     file does not exist yet; created exclusively, so a run of the same step begun in the
@@ -120,6 +147,8 @@ def main(argv=None) -> int:
     kind.add_argument("--expect-fail", action="store_true", help="a failing-first run")
     kind.add_argument("--baseline", action="store_true", help="the baseline on the base commit")
     kind.add_argument("--gate", action="store_true", help="a full gate")
+    parser.add_argument("--fresh", nargs="+", metavar="PATH",
+                        help="a binary, then its sources: refuse to run when it is older than the newest")
     parser.add_argument("--cwd", default=".")
     parser.add_argument("--tail", type=int, default=30, help="lines of output to print; 0 prints all")
     parser.add_argument("command", nargs=argparse.REMAINDER)
@@ -127,12 +156,19 @@ def main(argv=None) -> int:
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command:
         parser.error("give the command after --")
+    if args.fresh is not None and len(args.fresh) < 2:
+        parser.error("--fresh takes a binary and at least one source")
     shell = len(command) == 1 and " " in command[0]
     shown = command[0] if shell else shlex.join(command)
     refusal = guard_refusal(shown)
     if refusal:
         print(f"check_step: blocked by the guard, not run: {refusal}")
         return 2
+    if args.fresh:
+        stale = staleness(Path(args.cwd), args.fresh[0], args.fresh[1:])
+        if stale:
+            print(f"check_step: {stale}; not run")
+            return 2
 
     state, private, plan = planfile.locate(args.cwd, timeout=60)  # a large checkout lists untracked files slowly
     # The whole output stays in the working notes: beside the plan, else in .private/runs.

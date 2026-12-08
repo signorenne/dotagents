@@ -493,6 +493,47 @@ class PlanScripts(unittest.TestCase):
         self.assertIn("does not show the test can fail", passing.stdout)
         self.assertEqual(self.log()[-1][2:5:2], ["fail-first", "pass"])
 
+    def built(self, binary: int, *sources: int) -> None:
+        """A binary bin/t and sources src/a.cpp, src/b.cpp ... with these modification times."""
+        for name, when in (("bin/t", binary), *((f"src/{chr(97 + n)}.cpp", t) for n, t in enumerate(sources))):
+            path = self.repo / name
+            path.parent.mkdir(exist_ok=True)
+            path.write_text("x\n")
+            os.utime(path, (when, when))
+
+    RAN = (sys.executable, "-c", "open('ran', 'w').close(); raise SystemExit(5)")
+
+    def test_fresh_refuses_a_binary_older_than_its_newest_source(self):
+        # A mutant's test binary not rebuilt after the mutation runs the old code: its pass
+        # would be taken for the mutant's.
+        self.built(1_790_000_000, 1_789_999_990, 1_790_000_010)
+        result = self.run_script("check_step.py", "--step", "S2", "--expect-fail",
+                                 "--fresh", "bin/t", "src/a.cpp", "src/b.cpp", "--", *self.RAN)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("bin/t is older than the newest source src/b.cpp", result.stdout)
+        self.assertFalse((self.repo / "ran").exists())
+        self.assertEqual(self.log(), [])
+
+    def test_fresh_runs_the_command_on_a_binary_newer_than_its_sources(self):
+        # Relative paths name the same files as the command's: they are read from --cwd.
+        self.built(1_790_000_020, 1_789_999_990, 1_790_000_010)
+        result = self.run_script("check_step.py", "--step", "S2", "--cwd", str(self.repo),
+                                 "--fresh", "bin/t", "src/a.cpp", "src/b.cpp", "--", *self.RAN, cwd=self.root)
+        self.assertEqual(result.returncode, 5, result.stdout + result.stderr)
+        self.assertTrue((self.repo / "ran").exists())
+        self.assertEqual(self.log()[-1][1:5:3], ["S2", "fail"])
+
+    def test_fresh_refuses_a_missing_binary_or_source(self):
+        self.built(1_790_000_020, 1_789_999_990)
+        for paths, missing in ((("bin/none", "src/a.cpp"), "the binary bin/none does not exist"),
+                               (("bin/t", "src/a.cpp", "src/none.cpp"), "the source src/none.cpp does not exist")):
+            with self.subTest(paths=paths):
+                result = self.run_script("check_step.py", "--step", "S2", "--fresh", *paths, "--", *self.RAN)
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertIn(missing, result.stdout)
+                self.assertFalse((self.repo / "ran").exists())
+                self.assertEqual(self.log(), [])
+
     def test_check_step_runs_without_a_plan_and_logs_nothing(self):
         self.git("switch", "-q", "main")
         result = self.run_script("check_step.py", "--step", "x", "--", sys.executable, "-c", "pass")
