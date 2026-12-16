@@ -168,8 +168,8 @@ a new plan; they are not converted.
 
 - The reviewer is a fresh context on the strongest model, in one of two
   modes. Quick: the diff, the plan's acceptance, the project's hard rules,
-  the tests' ability to fail; bounded. Full: the whole checklist, the attack
-  on each test and on the change's central claims.
+  the tests' ability to fail, how the code reads; bounded. Full: the whole
+  checklist, the attack on each test and on the change's central claims.
 - A finding states its practical consequence; a change with nothing wrong
   gets no findings.
 - The main agent checks each finding at its location and gives one verdict:

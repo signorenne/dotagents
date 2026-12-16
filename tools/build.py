@@ -79,8 +79,9 @@ PACKS = {
         "skills": ["as-built-docs", "architecture-doc", "project-setup", "plantuml-diagrams"],
         "depends": ["method", "craft"]},
     "chat": {
-        "description": "The skills that also run in chat: debugging, tests that can fail, verification, "
-                       "research, decisions, prompts, notes, tutoring, language practice and handoffs.",
+        "description": "The skills that also run in chat: debugging, tests that can fail, readable code, "
+                       "verification, research, decisions, prompts, notes, tutoring, language practice and "
+                       "handoffs.",
         "skills": "claude-ai"},
 }
 

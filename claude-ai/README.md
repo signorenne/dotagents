@@ -16,6 +16,7 @@ repository is the source: edit skills here, never on claude.ai.
 | systematic-debugging | Diagnose from evidence before any fix |
 | verifying-before-claiming-done | Report what was verified and what was not |
 | trustworthy-tests | Write and review tests that can fail, never weakened to pass |
+| readable-code | Code that reads easily in any language: the project's words, true names, few comments, named constants, nothing unneeded |
 | minimal-editing | Smallest complete change, show only the change |
 | efficient-research | When and how much to search, primary sources first |
 | decision-analysis | Compare options and commit to a recommendation |

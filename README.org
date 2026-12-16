@@ -28,7 +28,8 @@ What it gives every session, in chat or in a repository:
   choice as a ruling for your review. Around it: design, close, decide,
   branch-review, gates, project-setup, and skills for documentation, design,
   code quality, coordination and Qt; the full list is under [[*Skills][Skills]]. In
-  Claude Code, path rules point QML, PlantUML and test files to their skills.
+  Claude Code, path rules point QML, PlantUML, test and source files to their
+  skills.
 - Three subagents that keep the main context small: =scout= (read-only
   mapping), =gate-runner= (builds and tests, returns only verdicts) and
   =reviewer= (independent review).
@@ -46,8 +47,9 @@ What it gives every session, in chat or in a repository:
   times, and send it back once if its final message says the tests pass
   with no passing run after its last edit.
 - A claude.ai skill set (decide, tutor, language practice, debugging,
-  verification, tests, scoping, editing, research, decisions, handoffs,
-  prompts), installed locally from this repository for every agent too.
+  verification, tests, readable code, scoping, editing, research, decisions,
+  handoffs, prompts), installed locally from this repository for every agent
+  too.
 
 * Documentation
 
@@ -269,6 +271,8 @@ the set through [[file:claude-ai/overrides.json][claude-ai/overrides.json]], wit
   claim and reports what was and was not verified.
 - [[file:claude-ai/skills/trustworthy-tests/SKILL.md][trustworthy-tests]] : writes and reviews tests that can fail, never
   weakened to pass.
+- [[file:claude-ai/skills/readable-code/SKILL.md][readable-code]] : makes code easy to read in any language: the project's
+  words, true names, few comments, named constants, nothing unneeded.
 - [[file:claude-ai/skills/minimal-editing/SKILL.md][minimal-editing]] : makes the smallest complete change and shows only what
   changed.
 - [[file:claude-ai/skills/efficient-research/SKILL.md][efficient-research]] : decides when and how much to search, primary

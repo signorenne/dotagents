@@ -16,6 +16,15 @@
       "**/*.{test,spec}.{js,jsx,mjs,cjs,ts,tsx}",
       "**/*_spec.rb",
       "**/*{Test,Tests}.{java,kt,cs}"
+    ],
+    "readable-code": [
+      "**/*.{c,h,cc,cpp,cxx,hh,hpp,hxx,m,mm}",
+      "**/*.{py,pyi}",
+      "**/*.{js,jsx,mjs,cjs,ts,tsx,vue,svelte}",
+      "**/*.{go,rs,java,kt,kts,scala,groovy,cs,fs,swift,dart}",
+      "**/*.{rb,php,lua,pl,ex,exs,erl,hs,ml,jl,zig,nim}",
+      "**/*.{sh,bash,zsh,fish,ps1}",
+      "**/*.{qml,sql}"
     ]
   }
 }

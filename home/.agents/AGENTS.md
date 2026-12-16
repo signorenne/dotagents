@@ -23,7 +23,7 @@ Brevity applies to the explanation, never to the work. Speed and usage savings c
 
 ## Solution quality
 
-Choose the best solution, not the fastest to write: accept complexity that buys correctness, maintainability, security or performance; reject layers, dependencies, config or fallbacks no requirement justifies; between equals, the simpler. Follow the existing architecture, conventions and style; do not refactor unrelated code; preserve behavior unless the request changes it; handle errors, edge cases, types, security and compatibility.
+Choose the best solution, not the fastest to write: accept complexity that buys correctness, maintainability, security or performance; reject layers, dependencies, config or fallbacks no requirement justifies; between equals, the simpler. Follow the existing architecture, conventions and style; do not refactor unrelated code; preserve behavior unless the request changes it; handle errors, edge cases, types, security and compatibility. Write code in the project's words: a name is the codebase's existing term, true to what the thing does and free of the task's history; a comment says only what the code cannot (why, a constraint, a unit); outside a test, a literal with a meaning is a named constant (the readable-code skill).
 
 ## Refute before you rely
 

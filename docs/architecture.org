@@ -39,7 +39,7 @@ each edge carries:
   19 local skills (=skills/=), the three subagents in Claude Code format
   (=agents/=), the seven hook scripts (=hooks/=) and the path rules
   (=path-rules.json=, each skill with the file globs that call for it).
-- =claude-ai/= holds the claude.ai set (=skills/=, twelve skills), the overrides
+- =claude-ai/= holds the claude.ai set (=skills/=, thirteen skills), the overrides
   that upload local skills too (=overrides.json=, today only decide) and the
   upload guide (=README.md=).
 - =adapters/claude/settings.json= is the adapter for Claude Code: no
@@ -263,8 +263,9 @@ demand.
    plan file's excerpt on a task branch, and after a compaction or a resume
    also a stale-memory reminder and the real git state.
 5. Path rules (Claude Code). When the agent reads or edits a file that
-   matches a rule's globs (QML, PlantUML, tests), the rule loads and points
-   it to qt-quick, plantuml-diagrams or trustworthy-tests. The globs are
+   matches a rule's globs (QML, PlantUML, tests, source files), the rule
+   loads and points it to qt-quick, plantuml-diagrams, trustworthy-tests or
+   readable-code; a test file calls for the last two. The globs are
    relative to the session's primary working directory, so a session meant
    for a sibling worktree starts in that worktree.
 6. Subagents. A skill step delegates to a subagent, which starts in a fresh
@@ -311,6 +312,7 @@ What each edge carries:
 | design        | build, in the same session | one plan of the design                                       |
 | build         | decide                     | the user's choices, through the question box before approval |
 | build         | trustworthy-tests          | each test, written first                                     |
+| build         | readable-code              | the code of each step: its names, comments and literals      |
 | build         | systematic-debugging       | a problem after two failed fixes                             |
 | close         | build, in a fresh session  | the plan file, brought up to date                            |
 | build         | isolated-work              | the worktree to create; on the user's go, the landing        |
@@ -326,8 +328,9 @@ What each edge carries:
    only when the area is unknown or wide), names the lane, writes the plan
    file, and in the full lane has it checked by an independent subagent and
    approved once, its questions asked through the question box. It writes each test first
-   by trustworthy-tests and records the failing run with check_step, turns to
-   systematic-debugging after two failed fixes, runs floor_check and the full
+   by trustworthy-tests and records the failing run with check_step, writes
+   the code by readable-code, turns to systematic-debugging after two failed
+   fixes, runs floor_check and the full
    gates through gate-runner, the review through reviewer in quick or full
    mode, triages each finding, and creates the worktree through isolated-work
    when the plan proposed isolation.
@@ -454,7 +457,7 @@ which the diagram leaves out so that no line crosses the whole map:
 | systematic-debugging    | Local skills                   | a fix of more than one sentence, to build; work that blocks a UI thread, to event-driven-ui                                          |
 | minimal-editing         | Local skills                   | a change of more than one sentence in a repository, to build                                                                         |
 
-The set is the twelve skills of =claude-ai/skills/= plus decide, uploaded through
+The set is the thirteen skills of =claude-ai/skills/= plus decide, uploaded through
 its override. The installer puts all of them in every local agent too, so the
 same hand-offs work in chat and in a repository; a hand-off to a local skill
 applies where that skill is installed (the texts say "where available").

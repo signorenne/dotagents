@@ -11,6 +11,7 @@ package "claude.ai set" {
   component "minimal-editing" as editing
   component "systematic-debugging" as debug
   component "trustworthy-tests" as tests
+  component "readable-code" as readable
   component "verifying-before-claiming-done" as verify
   component "context-handoff" as handoff
   component "tutor" as tutor

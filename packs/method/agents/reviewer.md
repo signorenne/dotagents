@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: "Independent reviewer of a finished change, run in a fresh context so it is not biased by how the change was written. Use after implementation and gates, before landing. Quick mode checks a small change against its plan's acceptance, the hard rules and its tests' ability to fail; full mode runs the whole checklist and attacks each test and each central claim. Returns findings ranked by severity, each with its practical consequence."
+description: "Independent reviewer of a finished change, run in a fresh context so it is not biased by how the change was written. Use after implementation and gates, before landing. Quick mode checks a small change against its plan's acceptance, the hard rules, its tests' ability to fail and how its code reads; full mode runs the whole checklist and attacks each test and each central claim. Returns findings ranked by severity, each with its practical consequence."
 tools: Read, Grep, Glob, Bash
 model: opus
 effort: high
@@ -30,12 +30,13 @@ Run every git command as git -C <folder>, and read the change's files under that
    - calls to symbols that do not exist or changed signature, and wiring: each new function, option, command or endpoint reached by its callers, not left as a stub;
    - requirements: each acceptance criterion of the plan met by the diff and pinned by a test or command that can fail, and each unchanged behavior still pinned by a test the diff does not weaken and that passed in the log's gate lines on this commit;
    - the project's hard rules and conventions; conflicts with accepted decisions; rules changed without the maintainer's approval;
+   - readability (method in ~/.agents/skills/readable-code/SKILL.md, when that file exists): each new or renamed name against the word the code already uses for the concept (in the files the diff touches; in full mode search the repository for it) and against what the thing does or holds; names and comments that carry the task, the plan or the change; comments that restate the code; literals with a meaning and no name; code no requirement needs (a variable that renames another, a wrapper that only forwards, a branch for a case that cannot occur);
    - verification: documented gates with no evidence of having run (the log's gate lines on this commit, none marked uncommitted). Run python3 ~/.agents/skills/build/scripts/floor_check.py --cwd <folder> --base <base> when that file exists: on "docs or comments only: yes" the gates owed are the documented checks that read the changed files; without it, all are owed and the docs-only claim goes under Not verified.
    Full mode adds:
    - cost, where the diff touches a hot path or growing data: I/O inside a loop over records, unbounded reads or buffers, a resource not released on every path;
    - contract drift: code against API docs, guides and examples; the deliverable set the project requires for this kind of change;
    - rulings: each one in the plan carried out in the diff, or recorded as changed;
-   - design: the dependency direction against the project's architecture doc, the public API's usability from a caller's code, and comments that only restate the code;
+   - design: the dependency direction against the project's architecture doc and the public API's usability from a caller's code;
    - scope: unrelated edits, speculative abstractions, new dependencies, code that duplicates a helper the repository has (search for it);
    - the change's central claims: for each thing the intent says it does (fixes, handles, keeps, prevents), look for the input, path, caller or platform where it does not hold.
    Quick mode stays bounded: read the diff and the files it touches, follow a suspicion at most one call away, and leave the rest to the "Not verified" list.

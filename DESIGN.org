@@ -107,7 +107,8 @@ project's choice to =decide=; =systematic-debugging= comes before
 =event-driven-ui= when a freeze is unexplained, and in a repository leaves the
 failing test and the fix to =build=; =parallel-agents= runs each writer
 through =isolated-work=, each with its own plan file; =build= and the
-reviewer apply =trustworthy-tests= to every new or changed test;
+reviewer apply =trustworthy-tests= to every new or changed test and
+=readable-code= to every new or changed name, comment and literal;
 =tutor= leaves conversation practice in a foreign language to
 =language-practice=, which leaves a rule to understand outside a session to
 =tutor=; =context-handoff= gives way to =close= inside a git repository.
@@ -232,7 +233,8 @@ one suite.
   a relative value is refused with a note.
 - /Path rules/ : =home/.agents/path-rules.json= maps a skill to the file
   globs that call for it (QML to qt-quick, PlantUML to plantuml-diagrams,
-  tests to trustworthy-tests). For Claude Code the installer writes one
+  tests to trustworthy-tests, source files to readable-code; a file may call
+  for two). For Claude Code the installer writes one
   =~/.claude/rules/dotagents-<skill>.md= per entry, whose =paths= make it
   load only with a matching file; it replaces only its own =dotagents-*.md=
   files (backed up first) and backs up those the source dropped. The other
@@ -583,6 +585,7 @@ failure hook's reminder.
 | =as-built-for-people=       | as-built-docs                                                                  | in a project, the skill's checks 1 to 7, each seen catching a planted error, and its fact-check                                                                   |
 | =as-built-pictures=         | as-built-docs                                                                  | in a project, the skill's check 7 (a legend entry for each marker)                                                                                                |
 | =confirmed-audit-findings=  | code-audit                                                                     | in a project, the check that confirms each finding (a test, a reproduction or a refuting subagent)                                                                |
+| =readable-code=             | global rules (Solution quality), build (section 5), readable-code              | the reviewer's readability check in both modes                                                                                                                    |
 | =no-agent-push=             | global rules (Agentic work, Git)                                               | the guard in every tool (=tests/test_hooks.py=, with its bypass battery) and its =onFailure= block in Claude Code, Claude Code's deny rules, the Codex rules file |
 | =main-commits-here=         | =AGENTS.md= (Hard rules)                                                       | the maintainer's review before every push                                                                                                                         |
 | =isolated-worktrees=        | global rules (Agentic work), isolated-work, parallel-agents, build (section 4) | Claude Code asks before =git rebase=, =git merge=, =git update-ref= and a forced =git branch= move, rename, copy or delete, each also after =git -C <dir>=        |
@@ -1047,6 +1050,25 @@ doubt as a question for the user, and fixes nothing. False positives make
 people ignore a report.
 
 In: =home/.agents/skills/code-audit/SKILL.md=.
+
+*** Code reads in the project's words, checked in every review
+:PROPERTIES:
+:CUSTOM_ID: readable-code
+:END:
+readable-code holds the rules for names, comments, literals and unneeded
+code, the same in every language: build applies it where a step writes code,
+a path rule loads it on source files, the reviewer checks it in both modes,
+and one sentence of the global rules carries its core where no skill loads.
+Instructions at write time drift over a long session; the check at the end
+is what holds. Rejected: a name for every literal (a constant named after
+its value reads worse than the literal), comments that label blocks (a
+function extracted and named says it better), a fixed limit on the length
+of a name (its scope decides), and a lint script (none until a real run
+shows the need).
+
+In: =claude-ai/skills/readable-code/SKILL.md=, =home/.agents/AGENTS.md=
+(Solution quality), =home/.agents/agents/reviewer.md=,
+=home/.agents/skills/build/SKILL.md=, =home/.agents/path-rules.json=.
 
 ** Git and license
 

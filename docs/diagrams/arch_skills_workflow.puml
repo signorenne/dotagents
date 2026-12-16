@@ -10,6 +10,7 @@ package "Decide and design" {
 package "Build, in its lane" {
   component "build\nscout, gate-runner, reviewer" as build
   component "trustworthy-tests" as tests
+  component "readable-code" as readable
   component "systematic-debugging" as debug
 }
 package "On request" {
@@ -24,6 +25,7 @@ design -right-> decide
 design --> build
 build -up-> decide
 build --> tests
+build --> readable
 build --> debug
 close .up.> build
 build ---> isolated

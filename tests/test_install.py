@@ -936,20 +936,31 @@ class Install(unittest.TestCase):
                 self.assertEqual([json.loads(line[len("  - "):]) for line in head.splitlines()[1:]], globs)
                 self.assertEqual(body.strip(), f"Use the {skill} skill for work on these files. If it is not in "
                                                f"your skill list, read ~/.agents/skills/{skill}/SKILL.md and follow it.")
-        # Which skill each kind of file calls for.
-        expected = {"src/ui/Main.qml": "qt-quick", "imports/App/qmldir": "qt-quick",
-                    "docs/diagrams/flow.puml": "plantuml-diagrams", "a.plantuml": "plantuml-diagrams",
-                    "docs/palette.iuml": "plantuml-diagrams", "test_cli.py": "trustworthy-tests",
-                    "pkg/io_test.py": "trustworthy-tests", "tests/data/input.json": "trustworthy-tests",
-                    "src/net/socket_test.cpp": "trustworthy-tests", "tests/tst_model.cpp": "trustworthy-tests",
-                    "cmd/app/main_test.go": "trustworthy-tests", "web/a.test.ts": "trustworthy-tests",
-                    "web/b.spec.ts": "trustworthy-tests", "web/__tests__/c.jsx": "trustworthy-tests",
-                    "src/main.py": None, "README.md": None, "src/ui/Main.cpp": None, "web/testing.ts": None}
-        for path, skill in expected.items():
+        # Which skills each kind of file calls for: a source file calls for readable-code, alone or
+        # beside the skill of its kind; docs, config and build files call for none of ours, and any
+        # file under a tests folder calls for trustworthy-tests.
+        code_only, test_code = ["readable-code"], ["readable-code", "trustworthy-tests"]
+        expected = {"src/ui/Main.qml": ["qt-quick", "readable-code"], "imports/App/qmldir": ["qt-quick"],
+                    "docs/diagrams/flow.puml": ["plantuml-diagrams"], "a.plantuml": ["plantuml-diagrams"],
+                    "docs/palette.iuml": ["plantuml-diagrams"], "tests/data/input.json": ["trustworthy-tests"],
+                    "test_cli.py": test_code, "pkg/io_test.py": test_code, "src/net/socket_test.cpp": test_code,
+                    "tests/tst_model.cpp": test_code, "cmd/app/main_test.go": test_code,
+                    "web/a.test.ts": test_code, "web/b.spec.ts": test_code, "web/__tests__/c.jsx": test_code,
+                    "src/main.py": code_only, "src/ui/Main.cpp": code_only, "web/testing.ts": code_only,
+                    "main.c": code_only, "include/engine.hpp": code_only, "src/lib.rs": code_only,
+                    "app/Main.kt": code_only, "Program.cs": code_only, "lib/app.rb": code_only,
+                    "scripts/deploy.sh": code_only, "db/schema.sql": code_only,
+                    "README.md": [], "docs/guide.org": [], "config/settings.yaml": [], "package.json": [],
+                    "Makefile": []}
+        source_extensions = ("c h cc cpp cxx hh hpp hxx m mm py pyi js jsx mjs cjs ts tsx vue svelte go rs java "
+                             "kt kts scala groovy cs fs swift dart rb php lua pl ex exs erl hs ml jl zig nim sh "
+                             "bash zsh fish ps1 sql").split()
+        expected.update({f"src/core/engine.{extension}": code_only for extension in source_extensions})
+        for path, skills in expected.items():
             with self.subTest(path=path):
                 found = sorted(s for s, globs in source.items()
                                if any(re.fullmatch(r, path) for g in globs for r in self.glob_regex(g)))
-                self.assertEqual(found, [skill] if skill else [])
+                self.assertEqual(found, skills)
         self.assertIn(str(mine), self.install("--audit"))
         self.assertIn("0 change(s).", self.install("--tools", "claude").splitlines())
         self.install("--tools", "codex")

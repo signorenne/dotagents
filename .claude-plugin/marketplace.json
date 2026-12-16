@@ -127,7 +127,7 @@
     {
       "name": "dotagents-chat",
       "source": "./packs/chat",
-      "description": "The skills that also run in chat: debugging, tests that can fail, verification, research, decisions, prompts, notes, tutoring, language practice and handoffs.",
+      "description": "The skills that also run in chat: debugging, tests that can fail, readable code, verification, research, decisions, prompts, notes, tutoring, language practice and handoffs.",
       "version": "1.0.0",
       "license": "MIT"
     }
